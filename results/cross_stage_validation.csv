@@ -1,0 +1,3 @@
+operating_point,dispersed_flow_ul_h,continuous_flow_ul_h,reduced_frequency_hz,vof_frequency_hz,frequency_difference_percent,reduced_diameter_um,vof_diameter_um,diameter_difference_percent,reduced_meets_two_hz,vof_meets_two_hz,vof_mesh
+Phase 1 selected / Phase 2 benchmark,10.0,80.0,3.0864197530864197,2.215375867891124,-28.221821880327575,119.78836273965247,133.78799710141197,11.686973627134591,True,True,medium
+Phase 3 Pareto compromise,10.0,40.0,2.7777777777777772,1.8573225589542408,-33.136387877647316,124.07009817988008,141.88522756652253,14.358922615514992,True,False,medium

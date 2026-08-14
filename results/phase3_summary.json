@@ -1,0 +1,55 @@
+{
+  "seed": 20260814,
+  "candidates": 144,
+  "minimum_generation_frequency_hz": 2.0,
+  "feasible_candidates": 116,
+  "pareto_designs": 20,
+  "tolerance_samples": 500,
+  "compromise": {
+    "channel_width_um": 100.0,
+    "channel_depth_um": 80.0,
+    "dispersed_flow_ul_h": 10.0,
+    "continuous_flow_ul_h": 40.0,
+    "magnetic_volume_fraction_percent": 4.0,
+    "equivalent_diameter_um": 124.07009817988008,
+    "diameter_error_percent": 3.3917484832333975,
+    "generation_frequency_hz": 2.7777777777777772,
+    "cycle_time_s": 0.3600000000000001,
+    "axial_velocity_mm_s": 1.7361111111111112,
+    "capture_time_s": 0.6905878497344783,
+    "capture_length_mm": 1.198937239122358,
+    "meets_throughput_constraint": true,
+    "is_pareto": true,
+    "is_compromise": true
+  },
+  "field_model": {
+    "geometry": "uniformly axially magnetized finite cylinder, on-axis",
+    "magnet_radius_mm": 2.0,
+    "magnet_length_mm": 2.0,
+    "remanence_t": 1.2,
+    "face_gap_mm": 2.0,
+    "initial_wall_distance_mm": 1.0,
+    "capture_wall_distance_um": 50.0,
+    "field_at_initial_t": 0.05785583792844948,
+    "field_at_capture_t": 0.1085089106060418,
+    "gradient_at_initial_t_m": 35.83520498014311,
+    "gradient_at_capture_t_m": 76.11987809562588
+  },
+  "tolerance_assumptions_relative_sigma_percent": {
+    "channel_width": 1.0,
+    "channel_depth": 1.0,
+    "each_flow_rate": 2.0,
+    "magnet_remanence": 3.0,
+    "magnet_face_gap": 5.0,
+    "magnetic_volume_fraction": 10.0
+  },
+  "tolerance_results": {
+    "diameter_mean_um": 124.02533624998955,
+    "diameter_cv_percent": 0.7705039867982333,
+    "capture_length_mean_mm": 1.2168465073636423,
+    "capture_length_cv_percent": 19.542389688419128,
+    "capture_length_p05_mm": 0.8821174955564552,
+    "capture_length_p50_mm": 1.199457541724051,
+    "capture_length_p95_mm": 1.6592653506863586
+  }
+}

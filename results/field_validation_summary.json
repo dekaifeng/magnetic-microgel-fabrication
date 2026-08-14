@@ -1,0 +1,13 @@
+{
+  "method": "magnetic surface-charge boundary integral",
+  "map_points": 2501,
+  "map_quadrature": {
+    "radial_order": 24,
+    "azimuthal_order": 48
+  },
+  "axis_validation_max_relative_error": 1.0114905623111172e-13,
+  "axis_validation_max_abs_radial_t": 9.297809871272563e-18,
+  "medium_fine_off_axis_max_relative_difference": 1.3241491795583626e-14,
+  "channel_half_width_field_difference_percent_at_initial": 0.01771659855212979,
+  "field_at_1p2_mm_offset_relative_to_center_capture": 0.8866575412852943
+}

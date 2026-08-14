@@ -1,0 +1,2 @@
+cells,cell_size_um,processes,completed_time_s,samples,rising_edges,frequency_hz,reduced_order_frequency_hz,frequency_difference_percent,meets_phase3_two_hz_constraint,equivalent_diameter_um,reduced_order_diameter_um,difference_from_reduced_order_percent,period_cv_percent,alpha_min,alpha_max,max_abs_cumulative_continuity,execution_time_s
+2200,5.0,4,2.0,86760,3,1.8573225589542408,2.7777777777777772,-33.136387877647316,False,141.88522756652253,124.07009817988008,14.358922615514992,0.02395694383840225,-0.014475159,1.0,1.0702517e-09,465.1693

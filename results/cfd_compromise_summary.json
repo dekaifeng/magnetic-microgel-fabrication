@@ -1,0 +1,36 @@
+{
+  "case": "Phase 3 equal-normalized compromise",
+  "dispersed_flow_ul_h": 10.0,
+  "continuous_flow_ul_h": 40.0,
+  "mesh_level": "medium only",
+  "result": {
+    "cells": 2200,
+    "cell_size_um": 5.0,
+    "processes": 4,
+    "completed_time_s": 2.0,
+    "samples": 86760,
+    "rising_edges": 3,
+    "frequency_hz": 1.8573225589542408,
+    "reduced_order_frequency_hz": 2.7777777777777772,
+    "frequency_difference_percent": -33.136387877647316,
+    "meets_phase3_two_hz_constraint": false,
+    "equivalent_diameter_um": 141.88522756652253,
+    "reduced_order_diameter_um": 124.07009817988008,
+    "difference_from_reduced_order_percent": 14.358922615514992,
+    "period_cv_percent": 0.02395694383840225,
+    "alpha_min": -0.014475159,
+    "alpha_max": 1.0,
+    "max_abs_cumulative_continuity": 1.0702517e-09,
+    "execution_time_s": 465.1693
+  },
+  "rising_edge_times_s": [
+    0.5477754781141736,
+    1.0860937115332006,
+    1.6245943593353724
+  ],
+  "limitations": [
+    "single medium mesh; no compromise-point mesh convergence study",
+    "quasi-2D synthetic VOF benchmark",
+    "no magnetic body force or two-way magnetic coupling"
+  ]
+}

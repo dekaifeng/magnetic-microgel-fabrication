@@ -1,0 +1,30 @@
+{
+  "seed": 20260814,
+  "designs_evaluated": 36,
+  "valid_squeezing_designs": 36,
+  "assumed_relative_flow_noise_percent": 2.0,
+  "best_design": {
+    "channel_width_um": 100.0,
+    "channel_depth_um": 80.0,
+    "dispersed_flow_ul_h": 10.0,
+    "continuous_flow_ul_h": 80.0,
+    "flow_ratio": 0.125,
+    "capillary_number": 0.0006944444444444444,
+    "reynolds_number": 0.04197530864197531,
+    "equivalent_diameter_um": 119.78836273965247,
+    "generation_frequency_hz": 3.0864197530864197,
+    "flow_noise_cv_percent": 0.1032447047765754,
+    "capture_velocity_um_s": 169.1669897226143,
+    "capture_time_s": 5.911318760472804,
+    "within_squeezing_model": true,
+    "design_score": 0.20396983775748498
+  },
+  "diameter_range_um": [
+    101.28226984625876,
+    148.8841178158561
+  ],
+  "capture_time_range_s": [
+    3.8266337094991587,
+    8.268881825406789
+  ]
+}

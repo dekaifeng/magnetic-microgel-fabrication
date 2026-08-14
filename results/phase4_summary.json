@@ -1,0 +1,53 @@
+{
+  "field_validation": {
+    "method": "magnetic surface-charge boundary integral",
+    "map_points": 2501,
+    "map_quadrature": {
+      "radial_order": 24,
+      "azimuthal_order": 48
+    },
+    "axis_validation_max_relative_error": 1.0114905623111172e-13,
+    "axis_validation_max_abs_radial_t": 9.297809871272563e-18,
+    "medium_fine_off_axis_max_relative_difference": 1.3241491795583626e-14,
+    "channel_half_width_field_difference_percent_at_initial": 0.01771659855212979,
+    "field_at_1p2_mm_offset_relative_to_center_capture": 0.8866575412852943
+  },
+  "operating_point_comparison": [
+    {
+      "operating_point": "Phase 1 selected / Phase 2 benchmark",
+      "dispersed_flow_ul_h": 10.0,
+      "continuous_flow_ul_h": 80.0,
+      "reduced_frequency_hz": 3.0864197530864197,
+      "vof_frequency_hz": 2.215375867891124,
+      "frequency_difference_percent": -28.221821880327575,
+      "reduced_diameter_um": 119.78836273965247,
+      "vof_diameter_um": 133.78799710141197,
+      "diameter_difference_percent": 11.686973627134591,
+      "reduced_meets_two_hz": true,
+      "vof_meets_two_hz": true,
+      "vof_mesh": "medium"
+    },
+    {
+      "operating_point": "Phase 3 Pareto compromise",
+      "dispersed_flow_ul_h": 10.0,
+      "continuous_flow_ul_h": 40.0,
+      "reduced_frequency_hz": 2.7777777777777772,
+      "vof_frequency_hz": 1.8573225589542408,
+      "frequency_difference_percent": -33.136387877647316,
+      "reduced_diameter_um": 124.07009817988008,
+      "vof_diameter_um": 141.88522756652253,
+      "diameter_difference_percent": 14.358922615514992,
+      "reduced_meets_two_hz": true,
+      "vof_meets_two_hz": false,
+      "vof_mesh": "medium"
+    }
+  ],
+  "phase3_compromise_passes_vof_two_hz_constraint": false,
+  "cfd_verified_fallback": {
+    "dispersed_flow_ul_h": 10.0,
+    "continuous_flow_ul_h": 80.0,
+    "medium_vof_frequency_hz": 2.215375867891124,
+    "medium_vof_diameter_um": 133.78799710141197
+  },
+  "evidence_boundary": "The fallback meets the numerical 2 Hz screen on one medium mesh; it is not an experimentally validated optimum."
+}
