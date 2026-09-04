@@ -1,5 +1,14 @@
 # Magnetic Microgel Fabrication Design Study
 
+## Project timeline and provenance
+
+| Milestone | Date | Scope |
+|---|---|---|
+| Original research context | Aug 2024 | Device design and CAD work related to magnetic microgel fabrication and cellular targeted delivery. |
+| Independent reduced-order design study and public release | Aug 2026 | Built this public modeling and OpenFOAM portfolio study from scratch with synthetic parameters and no wet-lab or proprietary data. |
+
+These dates distinguish the original research experience from the later public portfolio build; the GitHub repository date refers only to the independent design study.
+
 A from-scratch, reduced-order engineering reconstruction of a droplet
 microfluidic generator with downstream magnetic recovery. The project connects
 channel geometry and phase flow rates to confined droplet size and generation
