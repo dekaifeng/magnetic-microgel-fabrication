@@ -4,16 +4,24 @@
 
 | Milestone | Date | Scope |
 |---|---|---|
-| Original research context | Aug 2024 | Device design and CAD work related to magnetic microgel fabrication and cellular targeted delivery. |
-| Independent reduced-order design study and public release | Aug 2026 | Built this public modeling and OpenFOAM portfolio study from scratch with synthetic parameters and no wet-lab or proprietary data. |
+| Research experience | Aug 2024 | I contributed device design and CAD work related to magnetic microgel fabrication and cellular targeted delivery. |
+| Public implementation and extension | Aug 2026 | I independently built this reduced-order modeling and OpenFOAM study with generic geometry and synthetic or idealized parameters. |
 
-These dates distinguish the original research experience from the later public portfolio build; the GitHub repository date refers only to the independent design study.
+The repository builds on my 2024 research contribution while keeping the public implementation independent: it contains no confidential lab code, data, geometry, formulation, documents, or other proprietary IP.
 
-A from-scratch, reduced-order engineering reconstruction of a droplet
+Building on that research experience, this repository is a reduced-order
+engineering implementation of a droplet
 microfluidic generator with downstream magnetic recovery. The project connects
 channel geometry and phase flow rates to confined droplet size and generation
 frequency, propagates pump-flow uncertainty, and estimates idealized magnetic
 capture using a Kelvin-force/Stokes-drag balance.
+
+> **My contribution and validation boundary:** I implemented the unit-explicit
+> models, 36-point design study, uncertainty propagation, magnetic capture
+> analysis, OpenFOAM VOF benchmark, mesh study, tests, and documentation in the
+> public version. It uses synthetic and idealized parameters; specific patented
+> geometry or formulations, wet-lab and cell data, manufacturing validation, and
+> clinical claims are outside the repository scope.
 
 ![System schematic](results/system_schematic.png)
 
@@ -202,11 +210,13 @@ Detailed equations and validity boundaries are in [the model note](docs/model.md
 
 ## Evidence boundary
 
-This repository does **not** reproduce a specific patented device, confidential
-geometry, formulation, field map, or wet-lab result. It contains no cell data,
+The public model intentionally uses generic geometry and idealized inputs rather
+than any specific patented device, confidential geometry, formulation, field map,
+or wet-lab result. It contains no cell data,
 clinical data, claims of targeted delivery efficacy, or manufacturing
 validation. The equivalent sphere is a reporting abstraction for a confined
 plug. The magnetic field and gradient are constant user inputs, interactions
 and saturation are omitted, and the uncertainty result represents assumed pump
-noise—not measured polydispersity. It is a design-screening portfolio project,
-not a fabrication recipe, medical device, or experimental validation.
+noise—not measured polydispersity. It is intended for engineering design
+screening; it is not presented as a fabrication recipe, medical device, or
+experimental validation.
