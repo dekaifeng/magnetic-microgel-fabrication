@@ -70,5 +70,5 @@
     "medium_vof_frequency_hz": 2.215375867891124,
     "medium_vof_diameter_um": 133.78799710141197
   },
-  "evidence_boundary": "The 10/80 candidate passes 2 Hz on the medium mesh but fails on the fine mesh. Robust feasibility is unresolved; longer time series and mesh assessment are needed."
+  "evidence_boundary": "Reported Phase 2 mesh outcomes: mesh_sensitive. Robust feasibility is unresolved; longer time series and mesh assessment are needed."
 }

@@ -112,6 +112,7 @@ def generate_phase4_report(results_dir: Path) -> dict[str, object]:
     compromise_cfd = load("cfd_compromise_summary.json")
     field_validation = load("field_validation_summary.json")
     rows = build_cross_stage_rows(phase1, phase2, phase3, compromise_cfd)
+    screening = mesh_screen(phase2["rows"])
     with (results_dir / "cross_stage_validation.csv").open(
         "w", encoding="utf-8", newline=""
     ) as handle:
@@ -126,7 +127,7 @@ def generate_phase4_report(results_dir: Path) -> dict[str, object]:
         "operating_point_comparison": [asdict(row) for row in rows],
         "phase3_compromise_passes_vof_two_hz_constraint": rows[1].vof_meets_two_hz,
         "schema_version": 2,
-        "phase2_mesh_screen": mesh_screen(phase2["rows"]),
+        "phase2_mesh_screen": screening,
         "cfd_screened_candidate": {
             "dispersed_flow_ul_h": rows[0].dispersed_flow_ul_h,
             "continuous_flow_ul_h": rows[0].continuous_flow_ul_h,
@@ -134,7 +135,7 @@ def generate_phase4_report(results_dir: Path) -> dict[str, object]:
             "medium_vof_diameter_um": rows[0].vof_diameter_um,
         },
         "evidence_boundary": (
-            "The 10/80 candidate passes 2 Hz on the medium mesh but fails on the fine mesh. "
+            f"Reported Phase 2 mesh outcomes: {screening['status']}. "
             "Robust feasibility is unresolved; "
             "longer time series and mesh assessment are needed."
         ),
