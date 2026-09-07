@@ -1,5 +1,12 @@
 # Magnetic Microgel Fabrication Design Study
 
+Reduced-order microfluidic design, VOF checks, and spatial magnetic capture.
+[Reproduce](#reproduce) · [cross-stage evidence](docs/phase4_validation.md).
+
+**Current decision:** neither reported candidate establishes robust 2 Hz
+feasibility. The 10/40 compromise fails medium-grid VOF; the 10/80 candidate
+passes the medium grid but fails the fine grid.
+
 ## Project timeline and provenance
 
 | Milestone | Date | Scope |
@@ -126,8 +133,8 @@ synthetic design.
 
 ![Tolerance propagation](results/tolerance_capture.png)
 
-The Pareto compromise is not the operating point used in Phase 2 CFD and has
-not been independently verified with VOF. Field equations, assumed tolerances,
+The Pareto compromise differs from the Phase 2 point. Its later Phase 4 VOF
+check rejects the 2 Hz prediction. Field equations, assumed tolerances,
 selection rules, and limitations are documented in
 [the spatial magnetics note](docs/spatial_magnetics.md).
 
@@ -152,7 +159,8 @@ method used in Phase 2. This higher-fidelity check rejects the reduced-order
 
 ![Cross-stage validation](results/cross_stage_validation.png)
 
-The 10/80 µL/h point is therefore retained only as a CFD-screened fallback.
+The 10/80 µL/h point passes only the medium-grid screen: the fine-grid frequency
+is 1.976 Hz, below 2 Hz. Its feasibility is mesh-sensitive and unresolved.
 The failed Phase 3 compromise and all original results remain visible; no
 post-hoc refitting was used to make the optimization appear successful. Full
 diagnostics and the boundary between numerical checks and physical validation
@@ -215,7 +223,8 @@ than any specific patented device, confidential geometry, formulation, field map
 or wet-lab result. It contains no cell data,
 clinical data, claims of targeted delivery efficacy, or manufacturing
 validation. The equivalent sphere is a reporting abstraction for a confined
-plug. The magnetic field and gradient are constant user inputs, interactions
+plug. Phase 1 uses constant magnetic field and gradient inputs; Phases 3–4 add
+a finite-cylinder spatial field and numerical field checks. Interactions
 and saturation are omitted, and the uncertainty result represents assumed pump
 noise—not measured polydispersity. It is intended for engineering design
 screening; it is not presented as a fabrication recipe, medical device, or

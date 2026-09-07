@@ -67,10 +67,17 @@ diagnostic, not measured monodispersity.
 
 ## Cross-stage decision
 
-The earlier 10/80 µL/h medium VOF result reaches 2.215 Hz and therefore remains
-above the numerical 2 Hz threshold, although its 133.79 µm equivalent diameter
-is 11.69% above the reduced-order value. It is reported as a CFD-verified
-fallback, not an optimum and not an experimentally validated operating point.
+The earlier 10/80 µL/h medium VOF result reaches 2.215 Hz, but its fine-grid
+result is 1.976 Hz and fails the same 2 Hz threshold. This is a mesh-sensitive
+candidate, not a verified feasible fallback. Neither candidate currently
+establishes robust feasibility. The fine run contains only two full periods;
+extend the simulation, discard startup, and assess frequency and mesh sensitivity
+before selecting a design against the threshold.
+
+Report schema 2 replaces the misleading `cfd_verified_fallback` key with
+`cfd_screened_candidate`, and adds `phase2_mesh_screen` with all mesh outcomes.
+The existing medium-grid comparison remains a like-for-like comparison, but
+is not the final feasibility decision. Historical solver measurements are unchanged.
 
 ## Reproduce
 
