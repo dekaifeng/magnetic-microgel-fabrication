@@ -1,4 +1,24 @@
-from magnetic_microgel.phase4_report import build_cross_stage_rows
+import json
+from pathlib import Path
+
+import pytest
+
+from magnetic_microgel.phase4_report import build_cross_stage_rows, mesh_screen
+
+
+def test_retained_fine_mesh_prevents_a_medium_only_feasibility_claim():
+    source = Path(__file__).resolve().parents[1] / "results/cfd_summary.json"
+    report = mesh_screen(json.loads(source.read_text())["rows"])
+    assert report["status"] == "mesh_sensitive"
+    assert report["meshes"]["medium"]["meets_threshold"]
+    assert not report["meshes"]["fine"]["meets_threshold"]
+    assert not report["robust_feasibility_established"]
+
+
+@pytest.mark.parametrize("frequency", [float("nan"), float("inf"), 0, -1])
+def test_mesh_screen_rejects_invalid_measurements(frequency):
+    with pytest.raises(ValueError, match="finite and positive"):
+        mesh_screen([{"mesh": "fine", "frequency_hz": frequency}])
 
 
 def test_cross_stage_report_preserves_failed_vof_constraint() -> None:

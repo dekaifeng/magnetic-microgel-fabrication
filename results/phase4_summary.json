@@ -43,11 +43,32 @@
     }
   ],
   "phase3_compromise_passes_vof_two_hz_constraint": false,
-  "cfd_verified_fallback": {
+  "schema_version": 2,
+  "phase2_mesh_screen": {
+    "threshold_hz": 2.0,
+    "status": "mesh_sensitive",
+    "meshes": {
+      "coarse": {
+        "frequency_hz": 2.315939412861348,
+        "meets_threshold": true
+      },
+      "medium": {
+        "frequency_hz": 2.215375867891124,
+        "meets_threshold": true
+      },
+      "fine": {
+        "frequency_hz": 1.975511041196669,
+        "meets_threshold": false
+      }
+    },
+    "robust_feasibility_established": false,
+    "interpretation": "discrete mesh outcomes only; no grid or temporal uncertainty bound"
+  },
+  "cfd_screened_candidate": {
     "dispersed_flow_ul_h": 10.0,
     "continuous_flow_ul_h": 80.0,
     "medium_vof_frequency_hz": 2.215375867891124,
     "medium_vof_diameter_um": 133.78799710141197
   },
-  "evidence_boundary": "The fallback meets the numerical 2 Hz screen on one medium mesh; it is not an experimentally validated optimum."
+  "evidence_boundary": "Reported Phase 2 mesh outcomes: mesh_sensitive. Robust feasibility is unresolved; longer time series and mesh assessment are needed."
 }
