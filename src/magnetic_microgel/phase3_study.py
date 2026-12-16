@@ -162,10 +162,12 @@ def build_pareto_rows() -> list[ParetoRow]:
                 magnet,
                 config,
             )
-            if not trajectory.captured:
-                raise RuntimeError("candidate did not capture within the declared horizon")
-            assert trajectory.capture_time_s is not None
-            assert trajectory.capture_length_m is not None
+            if (
+                not trajectory.captured
+                or trajectory.capture_time_s is None
+                or trajectory.capture_length_m is None
+            ):
+                raise RuntimeError("candidate did not capture within the integration horizon")
             rows.append(
                 ParetoRow(
                     channel_width_um=design.channel_width_um,
@@ -208,8 +210,6 @@ def _positive_gaussian(rng: random.Random, nominal: float, relative_sigma: float
 def _run_tolerance(
     compromise: ParetoRow, *, samples: int, seed: int
 ) -> list[ToleranceRow]:
-    if samples < 2:
-        raise ValueError("samples must be at least two")
     rng = random.Random(seed)
     fluids = FluidPair(0.005, 850.0, 0.020)
     rows = []
@@ -246,10 +246,12 @@ def _run_tolerance(
             AxialCylinderMagnet(2.0e-3, 2.0e-3, remanence, face_gap_m),
             _trajectory_config(axial_velocity, record_every=100_000),
         )
-        if not trajectory.captured:
-            raise RuntimeError("tolerance sample did not capture within the declared horizon")
-        assert trajectory.capture_time_s is not None
-        assert trajectory.capture_length_m is not None
+        if (
+            not trajectory.captured
+            or trajectory.capture_time_s is None
+            or trajectory.capture_length_m is None
+        ):
+            raise RuntimeError("tolerance sample did not capture within the horizon")
         rows.append(
             ToleranceRow(
                 sample=sample,

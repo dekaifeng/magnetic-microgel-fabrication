@@ -29,13 +29,6 @@ class CfdCaseSpec:
     end_time_s: float = 2.0
 
     def __post_init__(self) -> None:
-        positive = {
-            name: value
-            for name, value in asdict(self).items()
-            if name != "cells_across_channel"
-        }
-        if any(float(value) <= 0.0 for value in positive.values()):
-            raise ValueError("all physical values must be positive")
         if self.cells_across_channel < 8:
             raise ValueError("cells_across_channel must be at least 8")
         cell_size = self.channel_width_m / self.cells_across_channel

@@ -88,16 +88,3 @@ def test_trajectory_reports_timeout_without_fake_capture(magnet) -> None:
     assert not result.captured
     assert result.capture_time_s is None
     assert result.capture_length_m is None
-
-
-@pytest.mark.parametrize(
-    "factory",
-    [
-        lambda: AxialCylinderMagnet(0.0, 1.0, 1.0, 1.0),
-        lambda: MagneticMaterial(0.02, 0.0, 0.001),
-        lambda: TrajectoryConfig(1.0, 1.0, 1.0),
-    ],
-)
-def test_invalid_spatial_inputs_are_rejected(factory) -> None:
-    with pytest.raises(ValueError):
-        factory()

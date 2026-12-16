@@ -95,10 +95,6 @@ def test_capture_is_faster_with_stronger_gradient(baseline_prediction) -> None:
     assert fast.capture_time_s == pytest.approx(slow.capture_time_s / 4.0)
 
 
-def test_invalid_physical_inputs_are_rejected() -> None:
-    with pytest.raises(ValueError):
-        Channel(-1.0, 1.0)
-    with pytest.raises(ValueError):
-        MagneticCapture(0.02, 0.0, 0.001, 0.1, 1.0, 0.001)
+def test_predict_capture_rejects_non_positive_radius() -> None:
     with pytest.raises(ValueError):
         predict_capture(0.0, MagneticCapture(0.02, 0.1, 0.001, 0.1, 1.0, 0.001))

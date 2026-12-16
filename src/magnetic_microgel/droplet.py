@@ -24,14 +24,7 @@ def predict_droplet(
     max_reynolds_number: float = 1.0,
     max_flow_ratio: float = 1.0,
 ) -> DropletPrediction:
-    """Predict a confined plug using the Garstecki squeezing-regime scaling.
-
-    The normalized plug length is ``L/w = 1 + alpha * Qd/Qc``. The
-    equivalent spherical diameter is a reporting convenience; the actual
-    confined droplet is plug-shaped.
-    """
-    if geometry_coefficient <= 0.0:
-        raise ValueError("geometry_coefficient must be positive")
+    """Predict a confined plug using Garstecki squeezing scaling (L/w = 1 + alpha * Qd/Qc)."""
     velocity = operating_point.continuous_flow_m3_s / channel.area_m2
     capillary_number = (
         fluids.continuous_viscosity_pa_s
