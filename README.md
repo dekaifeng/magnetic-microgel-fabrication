@@ -91,6 +91,36 @@ Two independent checks test key assumptions in the reduced-order workflow:
 
 As a result, the 10/80 µL/h operating point is retained as the CFD-screened fallback. Full diagnostics are in [docs/phase4_validation.md](docs/phase4_validation.md).
 
+## Global Sensitivity & Inverse Design
+
+To move from grid screening to direct specification-driven synthesis, `magnetic_microgel.inverse_design` combines quasi-Monte Carlo Saltelli/Sobol variance decomposition (1,024 base samples, 8,192 evaluations across channel width, depth, flow rates, magnetic loading, and magnet remanence) with a multi-start SLSQP constrained inverse-design solver verified against full RK4 spatial trajectories.
+
+![Global sensitivity and inverse design](results/inverse_design_sensitivity.png)
+
+Sobol first-order ($S_1$) and total-order ($S_T$) indices quantify which inputs govern each output across the continuous operating domain (`w` 80–120 µm, `h` 60–100 µm, `Qd` 5–20 µL/h, `Qc` 40–80 µL/h, `φ` 2–8%, `Br` 1.0–1.4 T):
+
+| Parameter | Diameter ($S_1$ / $S_T$) | Frequency ($S_1$ / $S_T$) | Capture length ($S_1$ / $S_T$) |
+|---|---:|---:|---:|
+| Channel width $w$ | 0.668 / 0.670 | 0.319 / 0.356 | 0.171 / 0.230 |
+| Channel depth $h$ | 0.265 / 0.266 | 0.127 / 0.146 | 0.134 / 0.188 |
+| Dispersed flow $Q_d$ | 0.048 / 0.049 | 0.495 / 0.531 | 0.002 / 0.001 |
+| Continuous flow $Q_c$ | 0.016 / 0.017 | 0.007 / 0.011 | 0.079 / 0.098 |
+| Magnetic loading $\phi$ | 0.000 / 0.000 | 0.000 / 0.000 | 0.407 / 0.483 |
+| Magnet remanence $B_r$ | 0.000 / 0.000 | 0.000 / 0.000 | 0.077 / 0.123 |
+
+Droplet diameter is almost purely additive and controlled by channel geometry ($w$ and $h$ account for >93% of variance), frequency is led by $Q_d$ and $w$, and downstream capture length is dominated by magnetic loading $\phi$ with notable nonlinear interactions ($\sum S_1 = 0.871$, $\sum S_T = 1.122$).
+
+Given target diameter $d^*$, minimum frequency $f_{\min}$, and maximum capture length $L_{\max}$, `solve_inverse_design` minimizes required magnetic loading $\phi$ subject to squeezing-regime limits (`Ca <= 0.01`, `Re <= 1`, `Qd/Qc <= 1`). All six benchmark targets converge to `< 10⁻⁹%` diameter error when verified with RK4 trajectory integration:
+
+| Target ($d^*$, $f_{\min}$, $L_{\max}$) | Width × depth (µm) | $Q_d$ / $Q_c$ (µL/h) | $\phi$ (%) | Achieved $d$ (µm) | $f$ (Hz) | $L_{\text{cap}}$ (mm) |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 µm, ≥2.0 Hz, ≤1.8 mm | 80.0 × 72.7 | 5.0 / 40.0 | 5.08 | 100.00 | 2.65 | 1.800 |
+| 110 µm, ≥2.5 Hz, ≤1.4 mm | 80.0 × 94.1 | 6.3 / 40.0 | 4.28 | 110.00 | 2.50 | 1.400 |
+| 120 µm, ≥2.0 Hz, ≤1.0 mm | 88.2 × 100.0 | 6.5 / 40.0 | 4.33 | 120.00 | 2.00 | 1.000 |
+| 120 µm, ≥3.5 Hz, ≤1.5 mm | 83.9 × 100.0 | 11.4 / 40.0 | 3.35 | 120.00 | 3.50 | 1.500 |
+| 130 µm, ≥2.0 Hz, ≤1.0 mm | 97.6 × 100.0 | 8.3 / 40.0 | 3.46 | 130.00 | 2.00 | 1.000 |
+| 140 µm, ≥2.0 Hz, ≤1.2 mm | 106.8 × 100.0 | 10.3 / 40.0 | 2.37 | 140.00 | 2.00 | 1.200 |
+
 ## Quick Start
 
 ```bash
@@ -102,6 +132,7 @@ microgel-design-study --output results
 microgel-phase3-study --output results
 microgel-field-validate --output results
 microgel-phase4-report --results results
+python -m magnetic_microgel.inverse_design --output results
 
 ruff check .
 pytest -q

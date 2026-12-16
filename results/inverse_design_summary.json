@@ -1,0 +1,352 @@
+{
+  "seed": 20260814,
+  "parameter_bounds": [
+    {
+      "name": "width_m",
+      "label": "Channel width w",
+      "lower": 8e-05,
+      "upper": 0.00012,
+      "unit": "m"
+    },
+    {
+      "name": "depth_m",
+      "label": "Channel depth h",
+      "lower": 6e-05,
+      "upper": 0.0001,
+      "unit": "m"
+    },
+    {
+      "name": "dispersed_flow",
+      "label": "Dispersed flow Qd",
+      "lower": 5.0,
+      "upper": 20.0,
+      "unit": "\u00b5L/h"
+    },
+    {
+      "name": "continuous_flow",
+      "label": "Continuous flow Qc",
+      "lower": 40.0,
+      "upper": 80.0,
+      "unit": "\u00b5L/h"
+    },
+    {
+      "name": "magnetic_volume_fraction",
+      "label": "Magnetic loading \u03c6",
+      "lower": 0.02,
+      "upper": 0.08,
+      "unit": "-"
+    },
+    {
+      "name": "magnet_remanence_t",
+      "label": "Magnet remanence Br",
+      "lower": 1.0,
+      "upper": 1.4,
+      "unit": "T"
+    }
+  ],
+  "sobol_analysis": {
+    "equivalent_diameter_um": {
+      "output_name": "equivalent_diameter_um",
+      "output_label": "Equivalent diameter (\u00b5m)",
+      "base_samples": 1024,
+      "total_evaluations": 8192,
+      "mean": 122.41402163479088,
+      "std": 11.572644952579317,
+      "indices": [
+        {
+          "parameter": "width_m",
+          "label": "Channel width w",
+          "first_order": 0.6675759170476321,
+          "total_order": 0.6698716343465695,
+          "first_order_ci95": 0.059687914773310445,
+          "total_order_ci95": 0.050584243439357475
+        },
+        {
+          "parameter": "depth_m",
+          "label": "Channel depth h",
+          "first_order": 0.26529480782082526,
+          "total_order": 0.26610756033494776,
+          "first_order_ci95": 0.04105520942613336,
+          "total_order_ci95": 0.022620984823225436
+        },
+        {
+          "parameter": "dispersed_flow",
+          "label": "Dispersed flow Qd",
+          "first_order": 0.04802968648042236,
+          "total_order": 0.04893474332619931,
+          "first_order_ci95": 0.01846989437687816,
+          "total_order_ci95": 0.005053799815561861
+        },
+        {
+          "parameter": "continuous_flow",
+          "label": "Continuous flow Qc",
+          "first_order": 0.015840872170336282,
+          "total_order": 0.017299788623474498,
+          "first_order_ci95": 0.01107952830879262,
+          "total_order_ci95": 0.0019342075648452544
+        },
+        {
+          "parameter": "magnetic_volume_fraction",
+          "label": "Magnetic loading \u03c6",
+          "first_order": 0.0,
+          "total_order": 0.0,
+          "first_order_ci95": 0.0,
+          "total_order_ci95": 0.0
+        },
+        {
+          "parameter": "magnet_remanence_t",
+          "label": "Magnet remanence Br",
+          "first_order": 0.0,
+          "total_order": 0.0,
+          "first_order_ci95": 0.0,
+          "total_order_ci95": 0.0
+        }
+      ]
+    },
+    "generation_frequency_hz": {
+      "output_name": "generation_frequency_hz",
+      "output_label": "Generation frequency (Hz)",
+      "base_samples": 1024,
+      "total_evaluations": 8192,
+      "mean": 3.7354331089999127,
+      "std": 1.5558575718452259,
+      "indices": [
+        {
+          "parameter": "width_m",
+          "label": "Channel width w",
+          "first_order": 0.31947407876033784,
+          "total_order": 0.3559007528900877,
+          "first_order_ci95": 0.050121436418151415,
+          "total_order_ci95": 0.03391637340998617
+        },
+        {
+          "parameter": "depth_m",
+          "label": "Channel depth h",
+          "first_order": 0.12664717684457208,
+          "total_order": 0.14635136675973567,
+          "first_order_ci95": 0.03070314025436014,
+          "total_order_ci95": 0.018761615707285365
+        },
+        {
+          "parameter": "dispersed_flow",
+          "label": "Dispersed flow Qd",
+          "first_order": 0.49472503026177017,
+          "total_order": 0.5307066466611713,
+          "first_order_ci95": 0.057599472953165566,
+          "total_order_ci95": 0.050417309642434786
+        },
+        {
+          "parameter": "continuous_flow",
+          "label": "Continuous flow Qc",
+          "first_order": 0.007347374257914824,
+          "total_order": 0.011290948932299639,
+          "first_order_ci95": 0.009154422478610048,
+          "total_order_ci95": 0.001489567089752263
+        },
+        {
+          "parameter": "magnetic_volume_fraction",
+          "label": "Magnetic loading \u03c6",
+          "first_order": 0.0,
+          "total_order": 0.0,
+          "first_order_ci95": 0.0,
+          "total_order_ci95": 0.0
+        },
+        {
+          "parameter": "magnet_remanence_t",
+          "label": "Magnet remanence Br",
+          "first_order": 0.0,
+          "total_order": 0.0,
+          "first_order_ci95": 0.0,
+          "total_order_ci95": 0.0
+        }
+      ]
+    },
+    "capture_length_mm": {
+      "output_name": "capture_length_mm",
+      "output_label": "Capture length (mm)",
+      "base_samples": 1024,
+      "total_evaluations": 8192,
+      "mean": 1.8688960241598234,
+      "std": 1.2302538525832123,
+      "indices": [
+        {
+          "parameter": "width_m",
+          "label": "Channel width w",
+          "first_order": 0.1710283687927235,
+          "total_order": 0.22972284803628784,
+          "first_order_ci95": 0.03371010841063505,
+          "total_order_ci95": 0.035756906926780685
+        },
+        {
+          "parameter": "depth_m",
+          "label": "Channel depth h",
+          "first_order": 0.13432883320275316,
+          "total_order": 0.18796819208555812,
+          "first_order_ci95": 0.035658657762403304,
+          "total_order_ci95": 0.028527337673064847
+        },
+        {
+          "parameter": "dispersed_flow",
+          "label": "Dispersed flow Qd",
+          "first_order": 0.002026324727901754,
+          "total_order": 0.001221104395869771,
+          "first_order_ci95": 0.0027284460313257296,
+          "total_order_ci95": 0.00018087399492555412
+        },
+        {
+          "parameter": "continuous_flow",
+          "label": "Continuous flow Qc",
+          "first_order": 0.07945190406478896,
+          "total_order": 0.09789452077708137,
+          "first_order_ci95": 0.027792639378923453,
+          "total_order_ci95": 0.014800295098063295
+        },
+        {
+          "parameter": "magnetic_volume_fraction",
+          "label": "Magnetic loading \u03c6",
+          "first_order": 0.40735255482925803,
+          "total_order": 0.4828663473785272,
+          "first_order_ci95": 0.06954219528050797,
+          "total_order_ci95": 0.06642112462135549
+        },
+        {
+          "parameter": "magnet_remanence_t",
+          "label": "Magnet remanence Br",
+          "first_order": 0.07705572495105482,
+          "total_order": 0.12259319905916834,
+          "first_order_ci95": 0.02539226906100839,
+          "total_order_ci95": 0.015660653982361477
+        }
+      ]
+    }
+  },
+  "inverse_design_solutions": [
+    {
+      "target_diameter_um": 100.0,
+      "min_frequency_hz": 2.0,
+      "max_capture_length_mm": 1.8,
+      "channel_width_um": 80.0,
+      "channel_depth_um": 72.7220521664303,
+      "dispersed_flow_ul_h": 5.000000000000002,
+      "continuous_flow_ul_h": 40.00000000000003,
+      "magnetic_volume_fraction_percent": 5.075683965743563,
+      "magnet_remanence_t": 1.2,
+      "achieved_diameter_um": 100.0,
+      "diameter_error_percent": 0.0,
+      "generation_frequency_hz": 2.6525823848649264,
+      "capture_time_s": 0.8377580330939202,
+      "capture_length_mm": 1.799999983104858,
+      "capillary_number": 0.00047746482927568705,
+      "reynolds_number": 0.02473629527752097,
+      "flow_ratio": 0.12499999999999994,
+      "within_squeezing_model": true,
+      "meets_constraints": true
+    },
+    {
+      "target_diameter_um": 110.0,
+      "min_frequency_hz": 2.5,
+      "max_capture_length_mm": 1.4,
+      "channel_width_um": 80.0,
+      "channel_depth_um": 94.13186061929885,
+      "dispersed_flow_ul_h": 6.2721897329716185,
+      "continuous_flow_ul_h": 40.0,
+      "magnetic_volume_fraction_percent": 4.284406736724677,
+      "magnet_remanence_t": 1.2,
+      "achieved_diameter_um": 109.99999999987789,
+      "diameter_error_percent": 1.1101261324339166e-10,
+      "generation_frequency_hz": 2.500000000040056,
+      "capture_time_s": 0.8202327653288913,
+      "capture_length_mm": 1.3999999978161968,
+      "capillary_number": 0.000368867905019435,
+      "reynolds_number": 0.02169492569792877,
+      "flow_ratio": 0.15680474332429048,
+      "within_squeezing_model": true,
+      "meets_constraints": true
+    },
+    {
+      "target_diameter_um": 120.0,
+      "min_frequency_hz": 2.0,
+      "max_capture_length_mm": 1.0,
+      "channel_width_um": 88.20789004845653,
+      "channel_depth_um": 99.99999999999999,
+      "dispersed_flow_ul_h": 6.514406526936903,
+      "continuous_flow_ul_h": 40.00000000000001,
+      "magnetic_volume_fraction_percent": 4.325419519253343,
+      "magnet_remanence_t": 1.2,
+      "achieved_diameter_um": 119.99999999947603,
+      "diameter_error_percent": 4.366403535035109e-10,
+      "generation_frequency_hz": 2.0000000001653113,
+      "capture_time_s": 0.6826882733484277,
+      "capture_length_mm": 0.9999999830028133,
+      "capillary_number": 0.00031491262020345585,
+      "reynolds_number": 0.020072366662232607,
+      "flow_ratio": 0.16286016317342258,
+      "within_squeezing_model": true,
+      "meets_constraints": true
+    },
+    {
+      "target_diameter_um": 120.0,
+      "min_frequency_hz": 3.5,
+      "max_capture_length_mm": 1.5,
+      "channel_width_um": 83.91096646446736,
+      "channel_depth_um": 99.99999999999997,
+      "dispersed_flow_ul_h": 11.400211421600257,
+      "continuous_flow_ul_h": 40.0,
+      "magnetic_volume_fraction_percent": 3.3496783643715964,
+      "magnet_remanence_t": 1.2,
+      "achieved_diameter_um": 119.99999999964923,
+      "diameter_error_percent": 2.923054391127759e-10,
+      "generation_frequency_hz": 3.5000000001085603,
+      "capture_time_s": 0.8815512667406208,
+      "capture_length_mm": 1.4999999867132672,
+      "capillary_number": 0.0003310387062403871,
+      "reynolds_number": 0.02054134046708773,
+      "flow_ratio": 0.2850052855400064,
+      "within_squeezing_model": true,
+      "meets_constraints": true
+    },
+    {
+      "target_diameter_um": 130.0,
+      "min_frequency_hz": 2.0,
+      "max_capture_length_mm": 1.0,
+      "channel_width_um": 97.62240076089451,
+      "channel_depth_um": 100.0,
+      "dispersed_flow_ul_h": 8.282494872015485,
+      "continuous_flow_ul_h": 40.0,
+      "magnetic_volume_fraction_percent": 3.4567199162423554,
+      "magnet_remanence_t": 1.2,
+      "achieved_diameter_um": 129.9999999998634,
+      "diameter_error_percent": 1.0507287347886282e-10,
+      "generation_frequency_hz": 2.000000000028367,
+      "capture_time_s": 0.7278841722807954,
+      "capture_length_mm": 0.999999986957875,
+      "capillary_number": 0.00028454307168508983,
+      "reynolds_number": 0.019116141506390016,
+      "flow_ratio": 0.2070623718003871,
+      "within_squeezing_model": true,
+      "meets_constraints": true
+    },
+    {
+      "target_diameter_um": 140.0,
+      "min_frequency_hz": 2.0,
+      "max_capture_length_mm": 1.2,
+      "channel_width_um": 106.84267590026927,
+      "channel_depth_um": 99.99999999999993,
+      "dispersed_flow_ul_h": 10.34463628980297,
+      "continuous_flow_ul_h": 40.0,
+      "magnetic_volume_fraction_percent": 2.3663654251041577,
+      "magnet_remanence_t": 1.2,
+      "achieved_diameter_um": 139.99999999989345,
+      "diameter_error_percent": 7.610927761041758e-11,
+      "generation_frequency_hz": 2.000000000016654,
+      "capture_time_s": 0.9168014589736034,
+      "capture_length_mm": 1.2000000003398168,
+      "capillary_number": 0.0002599876645143796,
+      "reynolds_number": 0.018264015205446592,
+      "flow_ratio": 0.2586159072450743,
+      "within_squeezing_model": true,
+      "meets_constraints": true
+    }
+  ],
+  "figure": "inverse_design_sensitivity.png"
+}
