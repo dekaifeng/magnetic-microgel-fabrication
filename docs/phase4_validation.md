@@ -1,15 +1,13 @@
-# Phase 4 independent field and cross-stage CFD validation
+# Independent field and cross-stage CFD validation
 
 ## Scope
 
-Phase 4 challenges two assumptions left open by earlier phases:
+This validation checks two assumptions from the reduced-order workflow:
 
-1. whether the finite-cylinder axial field implementation agrees with an
-   independently evaluated numerical integral; and
-2. whether the Phase 3 Pareto compromise actually satisfies its 2 Hz
-   throughput constraint when evaluated with the Phase 2 VOF method.
-
-No result in this phase is experimental validation.
+1. whether the finite-cylinder axial field formula agrees with an independent
+   surface-charge boundary integral; and
+2. whether the 10/40 µL/h Pareto compromise still meets its 2 Hz throughput
+   constraint under the OpenFOAM VOF model.
 
 ## Magnetic boundary-integral check
 
@@ -55,22 +53,19 @@ three leading edges.
 | Frequency | 2.7778 Hz | 1.8573 Hz | -33.14% |
 | Equivalent diameter | 124.07 µm | 141.89 µm | +14.36% |
 
-The VOF result does **not** satisfy the Phase 3 2 Hz constraint. The original
-Pareto output is retained unchanged because it correctly records what the
-reduced-order screen predicted; Phase 4 adds the failed higher-fidelity check
-rather than rewriting history.
+The VOF result does **not** satisfy the 2 Hz constraint. The original Pareto
+output is kept as-is to preserve the reduced-order prediction alongside the
+higher-fidelity VOF check.
 
-The completed solver log reports a maximum absolute cumulative continuity
-diagnostic of 1.07e-9, dispersed-phase bounds of -0.0145 to 1.0, and a
-three-edge period CV of 0.024%. That CV is a deterministic signal-period
-diagnostic, not measured monodispersity.
+The completed solver log reports a maximum absolute cumulative continuity error
+of 1.07e-9, dispersed-phase bounds of -0.0145 to 1.0, and a three-edge period
+CV of 0.024%.
 
 ## Cross-stage decision
 
-The earlier 10/80 µL/h medium VOF result reaches 2.215 Hz and therefore remains
-above the numerical 2 Hz threshold, although its 133.79 µm equivalent diameter
-is 11.69% above the reduced-order value. It is reported as a CFD-verified
-fallback, not an optimum and not an experimentally validated operating point.
+The earlier 10/80 µL/h medium VOF result reaches 2.215 Hz and remains above the
+2 Hz threshold (with an equivalent diameter of 133.79 µm, +11.69% vs. reduced
+order), so it is retained as the CFD-screened fallback.
 
 ## Reproduce
 
@@ -87,11 +82,10 @@ hosted CI because it requires OpenFOAM 14 and several minutes of CPU time.
 
 ## Limitations
 
-- The boundary integral and analytical formula share the same ideal uniform
+- The boundary integral and analytical formula share the same uniform
   magnetization, geometry, and remanence assumptions.
-- No finite-element magnetostatic solution or measured gaussmeter map is
-  claimed.
-- The compromise VOF check uses one medium mesh, not a new convergence study.
-- Magnetic force is not coupled into the VOF solver.
-- No fabrication, microscopy, field measurement, material characterization,
-  biological experiment, or clinical evidence is present.
+- The compromise VOF check uses a single medium mesh rather than a separate
+  mesh-convergence study.
+- Magnetic body force is not coupled into the VOF solver.
+- All checks are numerical; no experimental fabrication, microscopy, or field
+  measurements are included.

@@ -62,8 +62,6 @@ def _gauss_legendre(order: int) -> tuple[tuple[float, ...], tuple[float, ...]]:
 def make_disk_quadrature(
     radius_m: float, radial_order: int = 24, azimuthal_order: int = 48
 ) -> DiskQuadrature:
-    if not math.isfinite(radius_m) or radius_m <= 0.0:
-        raise ValueError("radius_m must be finite and positive")
     if azimuthal_order < 4:
         raise ValueError("azimuthal_order must be at least four")
     nodes, weights = _gauss_legendre(radial_order)
@@ -87,10 +85,6 @@ def boundary_integral_field_t(
     quadrature: DiskQuadrature,
 ) -> NumericalField:
     """Integrate the two equivalent magnetic-charge disks outside the magnet."""
-    if not math.isfinite(radial_offset_m):
-        raise ValueError("radial_offset_m must be finite")
-    if not math.isfinite(wall_distance_m) or wall_distance_m < 0.0:
-        raise ValueError("wall_distance_m must be finite and non-negative")
     observation_z = magnet.face_gap_m + wall_distance_m
     radial_sum = 0.0
     axial_sum = 0.0
@@ -115,7 +109,7 @@ def boundary_integral_field_t(
     return NumericalField(coefficient * radial_sum, coefficient * axial_sum)
 
 
-def _write_rows(path: Path, rows: list[dict[str, object]]) -> None:
+def _write_rows(path: Path, rows: list[dict[str, float]]) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
@@ -143,7 +137,7 @@ def generate_field_validation(
     )
     validation_rule = make_disk_quadrature(magnet.radius_m, 48, 96)
 
-    validation_rows: list[dict[str, object]] = []
+    validation_rows: list[dict[str, float]] = []
     for index in range(21):
         wall_distance_m = 50.0e-6 + index * 47.5e-6
         analytic = axial_flux_density_t(magnet, wall_distance_m)
@@ -165,7 +159,7 @@ def generate_field_validation(
     radial_max = 3.0e-3
     wall_min = 0.0
     wall_max = 2.0e-3
-    map_rows: list[dict[str, object]] = []
+    map_rows: list[dict[str, float]] = []
     magnitude_grid: list[list[float]] = []
     for wall_index in range(wall_points):
         wall_distance = wall_min + wall_index * (wall_max - wall_min) / (
@@ -219,11 +213,10 @@ def generate_field_validation(
             "azimuthal_order": azimuthal_order,
         },
         "axis_validation_max_relative_error": max(
-            float(row["relative_error"]) for row in validation_rows
+            row["relative_error"] for row in validation_rows
         ),
         "axis_validation_max_abs_radial_t": max(
-            abs(float(row["numerical_radial_flux_density_t"]))
-            for row in validation_rows
+            abs(row["numerical_radial_flux_density_t"]) for row in validation_rows
         ),
         "medium_fine_off_axis_max_relative_difference": max(convergence_errors),
         "channel_half_width_field_difference_percent_at_initial": 100.0
@@ -239,7 +232,7 @@ def generate_field_validation(
 
 
 def _write_figure(
-    validation_rows: list[dict[str, object]],
+    validation_rows: list[dict[str, float]],
     magnitude_grid: list[list[float]],
     output_dir: Path,
 ) -> None:
@@ -259,8 +252,8 @@ def _write_figure(
     fig.colorbar(image, ax=axes[0], label="|B| (T)")
 
     axes[1].semilogy(
-        [float(row["wall_distance_um"]) for row in validation_rows],
-        [max(float(row["relative_error"]), 1.0e-16) for row in validation_rows],
+        [row["wall_distance_um"] for row in validation_rows],
+        [max(row["relative_error"], 1.0e-16) for row in validation_rows],
         "o-",
     )
     axes[1].set_xlabel("Distance from capture wall (µm)")

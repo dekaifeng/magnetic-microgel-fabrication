@@ -2,10 +2,8 @@
 
 ## Purpose
 
-Phase 3 replaces the constant `B` and `grad(B)` capture estimate with a spatial
-field and a time-resolved transverse trajectory. It is still a synthetic
-design-screening model: no magnet was measured, no field map was fitted, and no
-particle or microgel trajectory was observed experimentally.
+This study replaces the constant `B` and `grad(B)` capture estimate with an
+analytical finite-cylinder field and a time-resolved transverse trajectory.
 
 ## Finite-cylinder field
 
@@ -49,9 +47,9 @@ assigned a penalty result. Unit tests compare the analytical gradient with a
 centered finite difference and compare trajectory results at multiple time
 steps.
 
-The weak-magnetic force model follows the same public force balance used in
-Phase 1 and is consistent with Shevkoplyas et al., *Lab on a Chip* (2007),
-[doi:10.1039/B705045C](https://doi.org/10.1039/B705045C).
+The weak-magnetic force model follows the same force balance used in the
+baseline model (Shevkoplyas et al., *Lab on a Chip*, 2007,
+[doi:10.1039/B705045C](https://doi.org/10.1039/B705045C)).
 
 ## Pareto study
 
@@ -78,16 +76,15 @@ this is an equal-weight visualization choice, not a universal optimum.
 | Capture time | 0.691 s |
 | Required downstream length | 1.199 mm |
 
-This compromise was evaluated with the reduced-order droplet model. It is not
-the 10/80 µL/h operating point used in the Phase 2 CFD benchmark and has not
-been independently verified by VOF simulation.
+This compromise was selected using the reduced-order droplet model; its
+subsequent VOF verification is documented in
+[docs/phase4_validation.md](phase4_validation.md).
 
 ## Tolerance propagation
 
-Five hundred deterministic Monte Carlo samples independently apply the
-following relative Gaussian standard deviations: channel width/depth 1%, each
-flow rate 2%, remanence 3%, magnet face gap 5%, and magnetic volume fraction
-10%. These are assumed engineering tolerances, not measured process capability.
+Five hundred Monte Carlo samples independently perturb channel width/depth
+(1%), each flow rate (2%), remanence (3%), magnet face gap (5%), and magnetic
+volume fraction (10%) using Gaussian relative standard deviations.
 
 | Output | Result |
 |---|---:|
@@ -97,15 +94,11 @@ flow rate 2%, remanence 3%, magnet face gap 5%, and magnetic volume fraction
 | Capture-length CV | 19.54% |
 | Capture-length 5th / 50th / 95th percentile | 0.882 / 1.199 / 1.659 mm |
 
-All 500 samples captured within the declared 10 s horizon. This only means the
-synthetic samples satisfied this mathematical model.
+All 500 samples captured within the 10 s integration horizon.
 
 ## Limitations
 
-The model omits off-axis field components, magnet manufacturing tolerances
-beyond the assumed scalar inputs, magnetic saturation and hysteresis, droplet
-deformation, wall-corrected drag, Brownian motion, inter-particle interaction,
-particle redistribution, carrier-flow profiles, two-way fluid coupling, and
-measured material properties. Instantaneous terminal velocity is assumed. The
-result is not a magnet specification, fabrication recipe, delivery-efficacy
-claim, or experimental validation.
+The model omits off-axis field components, magnetic saturation and hysteresis,
+droplet deformation, wall-corrected drag, Brownian motion, inter-particle
+interactions, particle redistribution, carrier-flow velocity profiles, and
+two-way fluid coupling. Instantaneous terminal velocity is assumed.

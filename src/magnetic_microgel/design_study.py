@@ -1,4 +1,4 @@
-"""Deterministic design-space study and result generation."""
+"""Microfluidic T-junction design-space study and result generation."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ def _flow_noise_cv(
 
 
 def run_design_study(seed: int = 20260814) -> list[DesignRow]:
-    """Evaluate a fixed synthetic design grid with deterministic flow noise."""
+    """Evaluate the 36-point channel/flow grid with 2% Gaussian pump-flow noise."""
     rng = random.Random(seed)
     fluids = FluidPair(
         continuous_viscosity_pa_s=0.005,

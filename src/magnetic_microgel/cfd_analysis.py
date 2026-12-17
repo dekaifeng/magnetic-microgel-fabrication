@@ -74,10 +74,6 @@ def analyze_probe(
     *,
     threshold: float = 0.5,
 ) -> ProbeMetrics:
-    if len(times) != len(values) or len(times) < 2:
-        raise ValueError("times and values must have equal length of at least two")
-    if dispersed_flow_m3_s <= 0.0:
-        raise ValueError("dispersed_flow_m3_s must be positive")
     edges: list[float] = []
     for index in range(1, len(times)):
         before = values[index - 1]
@@ -102,7 +98,7 @@ def analyze_probe(
     )
 
 
-def read_solver_log(path: Path) -> dict[str, float]:
+def read_solver_log(path: Path) -> dict[str, int | float]:
     text = path.read_text(encoding="utf-8")
     if not re.search(r"^End$", text, flags=re.MULTILINE):
         raise ValueError(f"solver log did not finish cleanly: {path}")
@@ -149,7 +145,7 @@ def analyze_study(cases_root: Path, output_dir: Path) -> dict[str, object]:
             list[float],
             list[float],
             ProbeMetrics,
-            dict[str, float],
+            dict[str, int | float],
         ]
     ] = []
     for mesh in ("coarse", "medium", "fine"):
